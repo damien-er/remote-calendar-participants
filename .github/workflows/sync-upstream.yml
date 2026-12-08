@@ -1,0 +1,72 @@
+name: Suivre Remote Calendar officiel
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      test_alerte:
+        description: "Simuler un echec pour tester l'alerte"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Test de l'alerte
+        if: inputs.test_alerte
+        run: exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Chercher la derniere version stable
+        id: v
+        run: |
+          latest=$(gh api repos/home-assistant/core/releases/latest --jq .tag_name)
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ "$latest" != "$(cat UPSTREAM_VERSION)" ] && ! git ls-remote --exit-code --heads origin "sync/$latest"; then
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Reconstruire et tester
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.latest }}
+        run: |
+          git clone --depth 1 --branch "$VERSION" https://github.com/home-assistant/core.git "$RUNNER_TEMP/core"
+          python scripts/update_from_upstream.py "$RUNNER_TEMP/core" "$VERSION"
+          pip install $(python -c "import json;print(*json.load(open('custom_components/remote_calendar_participants/manifest.json'))['requirements'])")
+          python -m compileall -q custom_components
+          python scripts/test_participants.py
+          find . -name __pycache__ -prune -exec rm -rf {} +
+      - name: Ouvrir la pull request
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.latest }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "sync/$VERSION"
+          git add -A
+          git commit -m "Synchronisation avec Home Assistant $VERSION"
+          git push origin "sync/$VERSION"
+          gh pr create --title "Synchronisation avec Home Assistant $VERSION" \
+            --body "A tester dans Home Assistant avant de fusionner." \
+            --base "${{ github.event.repository.default_branch }}" --head "sync/$VERSION"
+      - name: Alerter Home Assistant
+        if: failure()
+        env:
+          HA_WEBHOOK_URL: ${{ secrets.HA_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 3 \
+            -H "Content-Type: application/json" \
+            -d "{\"run_url\": \"$RUN_URL\"}" \
+            "$HA_WEBHOOK_URL"

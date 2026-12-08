@@ -1,0 +1,17 @@
+alias: "GitHub - Echec synchro Remote Calendar Participants"
+mode: single
+triggers:
+  - trigger: webhook
+    webhook_id: REMPLACER_PAR_UN_IDENTIFIANT_ALEATOIRE
+    allowed_methods:
+      - POST
+    local_only: false
+conditions: []
+actions:
+  - action: notify.mobile_app_dam_s_phone
+    data:
+      title: "Echec synchro calendrier"
+      message: "La synchronisation avec Remote Calendar officiel a echoue. Voir le journal GitHub."
+      data:
+        clickAction: "{{ trigger.json.run_url }}"
+        url: "{{ trigger.json.run_url }}"

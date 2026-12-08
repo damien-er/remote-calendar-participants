@@ -1,0 +1,44 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Calendar already configured",
+      "forbidden": "Access forbidden",
+      "invalid_ics_file": "Invalid calendar feed",
+      "reconfigure_successful": "OK"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "forbidden": "Access forbidden",
+      "invalid_auth": "Invalid authentication",
+      "invalid_ics_file": "Invalid calendar feed",
+      "timeout_connect": "Connection timed out"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "calendar_name": "Calendar name",
+          "url": "Calendar URL",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      },
+      "auth": {
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timeout": {
+      "message": "Connection timed out"
+    },
+    "unable_to_fetch": {
+      "message": "Unable to fetch calendar data"
+    },
+    "unable_to_parse": {
+      "message": "Invalid calendar feed"
+    }
+  },
+  "title": "Remote Calendar Participants"
+}

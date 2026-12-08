@@ -1,0 +1,17 @@
+{
+  "domain": "remote_calendar_participants",
+  "name": "Remote Calendar Participants",
+  "codeowners": [
+    "@damien-er"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/damien-er/remote-calendar-participants",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/damien-er/remote-calendar-participants/issues",
+  "requirements": [
+    "ical==14.3.1"
+  ],
+  "version": "2026.12.0"
+}

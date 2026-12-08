@@ -1,0 +1,44 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Calendrier configuré",
+      "forbidden": "Accès refusé",
+      "invalid_ics_file": "Flux calendrier invalide",
+      "reconfigure_successful": "OK"
+    },
+    "error": {
+      "cannot_connect": "Connexion impossible",
+      "forbidden": "Accès refusé",
+      "invalid_auth": "Authentification invalide",
+      "invalid_ics_file": "Flux calendrier invalide",
+      "timeout_connect": "Délai dépassé"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "calendar_name": "Nom du calendrier",
+          "url": "URL du calendrier",
+          "verify_ssl": "Vérifier le certificat SSL"
+        }
+      },
+      "auth": {
+        "data": {
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timeout": {
+      "message": "Délai dépassé"
+    },
+    "unable_to_fetch": {
+      "message": "Impossible de récupérer le calendrier"
+    },
+    "unable_to_parse": {
+      "message": "Flux calendrier invalide"
+    }
+  },
+  "title": "Remote Calendar Participants"
+}
